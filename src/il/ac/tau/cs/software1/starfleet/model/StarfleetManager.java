@@ -125,9 +125,22 @@ public class StarfleetManager {
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
 		Map<Officer, Spaceship> ranking = new HashMap<>();
-		
+		for (Spaceship ship : fleet) {
+			Officer highestRank = null;
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					Officer currOfficer = (Officer) crewMember;
+					if (highestRank == null) {highestRank = currOfficer;}
+					if (currOfficer.getRank().compareTo(highestRank.getRank()) > 0){
+						highestRank = currOfficer;
+					}
+				}
+			}
+			if (highestRank != null) {
+				ranking.put(highestRank, ship);
+			}
+		}
 		return ranking;
-
 	}
 
 	/*
