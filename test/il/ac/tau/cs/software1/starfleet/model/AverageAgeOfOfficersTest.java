@@ -49,10 +49,18 @@ class AverageAgeOfOfficersTest {
         assertEquals(36.0f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 
-    // TODO (Question 10): replace this test with a test of your own, which fails because of
-    // the bug. Give it a name that says what it checks. You may add more than one test.
     @Test
-    void q10_myTest() {
-        fail("Question 10: write a test that catches the bug of getAverageAgeOfFleetOfficers");
-    }
+    void q10_averageAgeOfOfficersIsDecimal() {
+        List<Spaceship> fleet = new ArrayList<>();
+        fleet.add(shipWithCrew("USS Lantree",
+                new Officer("Dana", 20, 9, OfficerRank.Commander),
+                new Officer("Yael", 20, 4, OfficerRank.Lieutenant)));
+
+        fleet.add(shipWithCrew("USS Arava",
+                new Officer("Maya", 20, 10, OfficerRank.Admiral),
+                new Officer("Hila", 25, 5, OfficerRank.Lieutenant)));
+                
+                // (20 + 20 + 20 + 25) / 4 = 21.25
+        assertEquals(21.25f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
+                }
 }
