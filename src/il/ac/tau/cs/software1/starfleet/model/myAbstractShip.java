@@ -9,7 +9,7 @@ public abstract class myAbstractShip implements Spaceship{
     private int commissionYear;
     private float maximalSpeed;
     private Set<? extends CrewMember> crewMembers;
-    private static final int firePower = 10;
+    private static final int FIRE_POWER = 10;
 
     myAbstractShip(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember>
         crewMembers){
@@ -32,7 +32,7 @@ public abstract class myAbstractShip implements Spaceship{
     }
     @Override
     public int getFirePower(){
-        return firePower;
+        return FIRE_POWER;
     }
     @Override
     public Set<? extends CrewMember> getCrewMembers(){

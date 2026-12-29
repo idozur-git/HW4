@@ -5,9 +5,9 @@ import java.util.Set;
 
 public abstract class myAbstractBattleship extends myAbstractShip {
 
-    protected List<Weapon> weapons;
+    private List<Weapon> weapons;
     protected int weaponCost = 0;
-    protected int firePower = 0;
+    private int firePower = 0;
 
     public myAbstractBattleship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons){
         super(name, commissionYear, maximalSpeed, crewMembers);
@@ -17,7 +17,7 @@ public abstract class myAbstractBattleship extends myAbstractShip {
 			this.firePower = firePower + weapon.getFirePower();
 		}
     }
-    
+
     @Override
 	public int getFirePower() {
 		return this.firePower + super.getFirePower();
