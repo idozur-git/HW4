@@ -54,4 +54,15 @@ public abstract class myAbstractShip implements Spaceship{
         return Objects.hash(name);
     }
 
+    @Override
+    public String toString(){
+        return 
+        this.getClass().getSimpleName() + "\n" + 
+        "\t" + "Name=" + this.getName() + "\n" + 
+        "\t" + "CommissionYear=" + this.getCommissionYear() + "\n" + 
+        "\t" + "MaximalSpeed=" + this.getMaximalSpeed() + "\n" + 
+        "\t" + "FirePower=" + this.getFirePower() + "\n" + 
+        "\t" + "CrewMembers=" + this.getCrewMembers().size() + "\n" +
+        "\t" + "AnnualMaintenanceCost=" + this.getAnnualMaintenanceCost() + "\n";
+    }
 }
